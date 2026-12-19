@@ -20,6 +20,9 @@ function createApp(config) {
   }));
   app.use(express.json({ limit: "32kb" }));
 
+  app.get("/", (_request, response) => {
+    response.json({ service: "Dost Foundation API", health: "/health" });
+  });
   app.get("/health", (_request, response) => {
     response.json({ status: "ok", database: mongoose.connection.readyState === 1 });
   });
