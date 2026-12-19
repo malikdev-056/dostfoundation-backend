@@ -15,6 +15,16 @@ Startup fails with a clear message if required configuration is missing or the J
 
 `CORS_ORIGIN` is a comma-separated allowlist. Expo's local web origins are included in the example; add the origin used by your deployment. Requests without an `Origin` header (for example, native mobile requests) are allowed. The API also applies Helmet headers, a 32 KB JSON limit, input validation, and rate limiting on login.
 
+## Deploy to Vercel
+
+1. Import the GitHub repository into Vercel and set **Root Directory** to `backend`.
+2. Keep the Framework Preset as **Other** and leave the build/output directory fields blank; `vercel.json` routes all requests to the Express function.
+3. Add `MONGODB_URI`, `JWT_SECRET` (at least 32 characters), `DEMO_EMAIL`, and `DEMO_PASSWORD` as Vercel environment variables for Preview and Production. Add `CORS_ORIGIN` if the Expo web app will call this API.
+4. Deploy. The API routes will be available under the deployment URL, for example `/api/auth/login` and `/api/members`.
+5. Set the Expo app's `EXPO_PUBLIC_API_URL` to `https://<your-vercel-domain>/api`.
+
+Do not commit `.env` or paste database credentials into source files. Ensure your MongoDB Atlas network access rules allow connections from your deployment environment.
+
 ## API contract
 
 All resource endpoints other than login and health require `Authorization: Bearer <token>`. JSON errors use `{ "message": "..." }`. Mongo IDs are returned as `id`; ownership fields are never exposed. Every member, fund, and personal-record query/write is scoped to the authenticated demo email.
