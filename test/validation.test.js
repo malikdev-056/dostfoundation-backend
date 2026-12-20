@@ -37,3 +37,12 @@ test("personal record status patch permits status only and validates enum", () =
   assert.deepEqual(validatePersonalRecord({ status: "done" }, { partial: true }), { status: "done" });
   assert.throws(() => validatePersonalRecord({ status: "closed" }, { partial: true }), /pending or done/);
 });
+
+test("personal record requires only its name and defaults other fields", () => {
+  const record = validatePersonalRecord({ recordName: "  Annual meeting  " });
+  assert.equal(record.recordName, "Annual meeting");
+  assert.equal(record.description, "");
+  assert.equal(record.amount, 0);
+  assert.ok(record.date instanceof Date);
+  assert.equal(record.status, "pending");
+});

@@ -107,8 +107,16 @@ function validatePersonalRecord(body, { partial = false } = {}) {
     if (!partial || field in input) {
       if (field === "recordName") result[field] = text(input[field], field, { required: true, max: 120 });
       if (field === "description") result[field] = text(input[field] === undefined && !partial ? "" : input[field], field, { max: 2000 }) || "";
-      if (field === "amount") result[field] = number(input[field], field, { required: true, min: 0 });
-      if (field === "date") result[field] = date(input[field], field, { required: true });
+      if (field === "amount") {
+        result[field] = input[field] === undefined && !partial
+          ? 0
+          : number(input[field], field, { required: true, min: 0 });
+      }
+      if (field === "date") {
+        result[field] = input[field] === undefined && !partial
+          ? new Date()
+          : date(input[field], field, { required: true });
+      }
       if (field === "status") {
         result[field] = text(input[field] === undefined && !partial ? "pending" : input[field], field, { max: 20 });
         if (!["pending", "done"].includes(result[field])) throw new ApiError(400, "status must be pending or done.");

@@ -19,6 +19,20 @@ function createMembersRouter(config) {
     }
   });
 
+  router.get("/:id", async (request, response, next) => {
+    try {
+      if (!mongoose.isValidObjectId(request.params.id)) throw new ApiError(400, "Invalid member id.");
+      const data = await Member.findOne({
+        _id: request.params.id,
+        ownerEmail: request.user.email,
+      });
+      if (!data) throw new ApiError(404, "Member not found.");
+      response.json({ data });
+    } catch (error) {
+      next(error);
+    }
+  });
+
   router.post("/", async (request, response, next) => {
     try {
       const member = await Member.create({

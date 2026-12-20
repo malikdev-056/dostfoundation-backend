@@ -1,5 +1,6 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
+const jwt = require("jsonwebtoken");
 const { createApp } = require("../src/app");
 
 const config = {
@@ -25,6 +26,19 @@ test("member endpoints require a bearer token", async (context) => {
   const response = await fetch(`http://127.0.0.1:${server.address().port}/api/members`);
   assert.equal(response.status, 401);
   assert.deepEqual(await response.json(), { message: "A bearer token is required." });
+});
+
+test("member profile endpoint rejects malformed member IDs", async (context) => {
+  const server = createApp(config).listen(0);
+  context.after(() => new Promise((resolve) => server.close(resolve)));
+  await new Promise((resolve) => server.once("listening", resolve));
+  const token = jwt.sign({ sub: config.demoEmail }, config.jwtSecret);
+  const response = await fetch(
+    `http://127.0.0.1:${server.address().port}/api/members/not-an-id`,
+    { headers: { authorization: `Bearer ${token}` } },
+  );
+  assert.equal(response.status, 400);
+  assert.deepEqual(await response.json(), { message: "Invalid member id." });
 });
 
 test("login issues a bearer token that authenticates /me", async (context) => {

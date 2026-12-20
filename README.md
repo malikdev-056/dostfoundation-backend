@@ -35,6 +35,7 @@ All resource endpoints other than login and health require `Authorization: Beare
 | `POST /api/auth/login` | `{ "email": "...", "password": "..." }` | `{ "token": "...", "user": { "email": "..." } }` |
 | `GET /api/auth/me` | — | `{ "user": { "email": "..." } }` |
 | `GET /api/members` | — | `{ "data": [Member] }` |
+| `GET /api/members/:id` | — | `{ "data": Member }` |
 | `POST /api/members` | `Member` fields | `201 { "data": Member }` |
 | `PATCH /api/members/:id` | Any supplied member fields | `{ "data": Member }` |
 | `PUT /api/members/:id` | Alias for PATCH | `{ "data": Member }` |
@@ -53,4 +54,4 @@ All resource endpoints other than login and health require `Authorization: Beare
 
 `FundRecord`: `{ memberId, year, month, amount, note, date, createdAt, id }`. `memberId` must refer to a member owned by the authenticated account; year is 1900–2200, month 1–12, and amount non-negative.
 
-`PersonalRecord`: `{ recordName, description, amount, date, status, imageUri?, createdAt, id }`. `recordName`, amount, and date are required; status is `pending` or `done` (defaults to `pending`).
+`PersonalRecord`: `{ recordName, description, amount, date, status, imageUri?, createdAt, id }`. Only `recordName` is required. `description` defaults to an empty string, `amount` to `0`, `date` to the current time, and `status` to `pending`.
