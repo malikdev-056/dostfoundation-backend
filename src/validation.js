@@ -2,7 +2,7 @@ const { ApiError } = require("./errors");
 
 const memberFields = ["name", "fatherName", "cnic", "phone", "role"];
 const fundFields = ["memberId", "year", "month", "amount", "note", "date"];
-const personalFields = ["recordName", "description", "amount", "date", "status", "imageUri"];
+const personalFields = ["recordName", "description", "amount", "date", "status"];
 
 function assertBody(body) {
   if (!body || typeof body !== "object" || Array.isArray(body)) {
@@ -103,7 +103,7 @@ function validateFund(body, { partial = false } = {}) {
 function validatePersonalRecord(body, { partial = false } = {}) {
   const input = pickFields(body, personalFields);
   const result = {};
-  for (const field of ["recordName", "description", "amount", "date", "status", "imageUri"]) {
+  for (const field of ["recordName", "description", "amount", "date", "status"]) {
     if (!partial || field in input) {
       if (field === "recordName") result[field] = text(input[field], field, { required: true, max: 120 });
       if (field === "description") result[field] = text(input[field] === undefined && !partial ? "" : input[field], field, { max: 2000 }) || "";
@@ -121,7 +121,6 @@ function validatePersonalRecord(body, { partial = false } = {}) {
         result[field] = text(input[field] === undefined && !partial ? "pending" : input[field], field, { max: 20 });
         if (!["pending", "done"].includes(result[field])) throw new ApiError(400, "status must be pending or done.");
       }
-      if (field === "imageUri") result[field] = text(input[field], field, { max: 2048 });
     }
   }
   if (partial && Object.keys(result).length === 0) throw new ApiError(400, "Provide at least one personal-record field to update.");

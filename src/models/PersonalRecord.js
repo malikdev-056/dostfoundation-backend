@@ -16,9 +16,8 @@ const personalRecordSchema = new mongoose.Schema(
     amount: { type: Number, required: true, min: 0, default: 0 },
     date: { type: Date, required: true, default: Date.now },
     status: { type: String, enum: ["pending", "done"], default: "pending" },
-    imageUri: { type: String, maxlength: 2048 },
   },
-  { timestamps: { createdAt: true, updatedAt: false }, toJSON: { transform: serialize } },
+  { timestamps: true, toJSON: { transform: serialize } },
 );
 
 module.exports = mongoose.model("PersonalRecord", personalRecordSchema);

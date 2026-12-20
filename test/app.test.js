@@ -41,6 +41,19 @@ test("member profile endpoint rejects malformed member IDs", async (context) => 
   assert.deepEqual(await response.json(), { message: "Invalid member id." });
 });
 
+test("personal-record details endpoint rejects malformed record IDs", async (context) => {
+  const server = createApp(config).listen(0);
+  context.after(() => new Promise((resolve) => server.close(resolve)));
+  await new Promise((resolve) => server.once("listening", resolve));
+  const token = jwt.sign({ sub: config.demoEmail }, config.jwtSecret);
+  const response = await fetch(
+    `http://127.0.0.1:${server.address().port}/api/personal-records/not-an-id`,
+    { headers: { authorization: `Bearer ${token}` } },
+  );
+  assert.equal(response.status, 400);
+  assert.deepEqual(await response.json(), { message: "Invalid personal record id." });
+});
+
 test("login issues a bearer token that authenticates /me", async (context) => {
   const server = createApp(config).listen(0);
   context.after(() => new Promise((resolve) => server.close(resolve)));

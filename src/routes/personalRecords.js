@@ -18,6 +18,22 @@ function createPersonalRecordsRouter(config) {
     }
   });
 
+  router.get("/:id", async (request, response, next) => {
+    try {
+      if (!mongoose.isValidObjectId(request.params.id)) {
+        throw new ApiError(400, "Invalid personal record id.");
+      }
+      const data = await PersonalRecord.findOne({
+        _id: request.params.id,
+        ownerEmail: request.user.email,
+      });
+      if (!data) throw new ApiError(404, "Personal record not found.");
+      response.json({ data });
+    } catch (error) {
+      next(error);
+    }
+  });
+
   router.post("/", async (request, response, next) => {
     try {
       const data = await PersonalRecord.create({

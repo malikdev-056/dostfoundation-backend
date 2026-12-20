@@ -44,6 +44,7 @@ All resource endpoints other than login and health require `Authorization: Beare
 | `POST /api/funds` | `FundRecord` fields | `201 { "data": FundRecord }` |
 | `DELETE /api/funds/:id` | — | `204` |
 | `GET /api/personal-records` | — | `{ "data": [PersonalRecord] }` |
+| `GET /api/personal-records/:id` | — | `{ "data": PersonalRecord }` |
 | `POST /api/personal-records` | `PersonalRecord` fields | `201 { "data": PersonalRecord }` |
 | `PATCH /api/personal-records/:id` | Any supplied personal-record fields, including `{ "status": "done" }` | `{ "data": PersonalRecord }` |
 | `PATCH /api/personal-records/:id/status` | `{ "status": "pending" \| "done" }` | `{ "data": PersonalRecord }` |
@@ -54,4 +55,4 @@ All resource endpoints other than login and health require `Authorization: Beare
 
 `FundRecord`: `{ memberId, year, month, amount, note, date, createdAt, id }`. `memberId` must refer to a member owned by the authenticated account; year is 1900–2200, month 1–12, and amount non-negative.
 
-`PersonalRecord`: `{ recordName, description, amount, date, status, imageUri?, createdAt, id }`. Only `recordName` is required. `description` defaults to an empty string, `amount` to `0`, `date` to the current time, and `status` to `pending`.
+`PersonalRecord`: `{ recordName, description, amount, date, status, createdAt, updatedAt, id }`. Only `recordName` is required. `description` defaults to an empty string, `amount` to `0`, `date` to the current time, and `status` to `pending`. Image uploads are not supported.
